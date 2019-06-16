@@ -48,6 +48,8 @@ enum adc_gain {
 	ADC_GAIN_2_5, /**< x 2/5. */
 	ADC_GAIN_1_2, /**< x 1/2. */
 	ADC_GAIN_2_3, /**< x 2/3. */
+	ADC_GAIN_SUPPLY_1_3, /**< supply voltage x 1/3. */
+	ADC_GAIN_SUPPLY_2_3, /**< supply voltage x 2/3. */
 	ADC_GAIN_4_5, /**< x 4/5. */
 	ADC_GAIN_1,   /**< x 1. */
 	ADC_GAIN_2,   /**< x 2. */
