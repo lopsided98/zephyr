@@ -38,6 +38,7 @@ properties:
     type: phandle-array
     description: |
       Card detect pin
-      This pin can be used to detect if a card is present in the slot.
+      This pin can be used to detect if a card is present in the slot and can
+      trigger interrupts when the card is inserted or removed.
 
 bus: sd
