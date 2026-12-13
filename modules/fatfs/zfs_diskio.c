@@ -72,6 +72,7 @@ DRESULT disk_ioctl(BYTE pdrv, BYTE cmd, void *buff)
 {
 	int ret = RES_OK;
 	uint32_t sector_size = 0;
+	LBA_t *lba;
 
 	__ASSERT(pdrv < ARRAY_SIZE(PDRV_STR_ARRAY), "pdrv out-of-range\n");
 
@@ -106,6 +107,14 @@ DRESULT disk_ioctl(BYTE pdrv, BYTE cmd, void *buff)
 	case GET_BLOCK_SIZE:
 		if (disk_access_ioctl(PDRV_STR_ARRAY[pdrv], DISK_IOCTL_GET_ERASE_BLOCK_SZ, buff) !=
 		    0) {
+			ret = RES_ERROR;
+		}
+		break;
+
+	case CTRL_TRIM:
+		lba = (LBA_t *)buff;
+		if (disk_access_erase(PDRV_STR_ARRAY[pdrv], lba[0], lba[1] - lba[0],
+				      DISK_ACCESS_ERASE_PHYSICAL) != 0) {
 			ret = RES_ERROR;
 		}
 		break;
